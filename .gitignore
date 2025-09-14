@@ -1,0 +1,11 @@
+# Entorno y cache
+venv/
+__pycache__/
+*.pyc
+
+# Base de datos local
+db.sqlite3
+
+# Archivos del sistema
+*.log
+.DS_Store

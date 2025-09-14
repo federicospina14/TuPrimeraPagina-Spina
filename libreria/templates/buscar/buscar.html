@@ -1,0 +1,33 @@
+{% extends 'base/base.html' %}
+{% block contenido %}
+  <h2>Búsqueda de libro</h2>
+
+  <form method="get">
+    {{ form.as_p }}
+    <button type="submit">Buscar</button>
+  </form>
+
+  {% if resultados != None %}
+    <h3>Resultados</h3>
+    {% if resultados %}
+      <table>
+        <tr>
+          <th>Título</th>
+          <th>Editorial</th>
+          <th>Saga</th>
+          <th>Páginas</th>
+        </tr>
+        {% for r in resultados %}
+        <tr>
+          <td>{{ r.nombre_libro }}</td>
+          <td>{{ r.editorial }}</td>
+          <td>{{ r.saga }}</td>
+          <td>{{ r.numero_paginas }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No se encontraron resultados.</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}

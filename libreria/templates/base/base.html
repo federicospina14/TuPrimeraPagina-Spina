@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Biblioteca | Spina</title>
+  <style>
+    /* Reset básico */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #f3f5f9; }
+
+    header {
+      background: #0e2a47;
+      color: #fff;
+      padding: 14px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { font-size: 20px; font-weight: bold; margin-right: 24px; }
+    nav a {
+      color: #dbe7f5;
+      text-decoration: none;
+      margin-right: 14px;
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+    nav a:hover { background: rgba(255,255,255,0.14); color: #fff; }
+
+    /* Hero */
+    .hero {
+      min-height: 220px;
+      background:
+        linear-gradient(180deg, rgba(14,42,71,0.6), rgba(14,42,71,0.6)),
+        url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff; padding: 40px 20px;
+    }
+    .hero h1 { margin: 0; font-size: 28px; letter-spacing: .5px; }
+
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      padding: 22px;
+    }
+
+    /* Formularios y tablas */
+    form { display: block; max-width: 680px; }
+    form p { margin: 10px 0; }
+    button, input[type="submit"] {
+      border: 0; padding: 10px 14px; border-radius: 10px;
+      background: #0e2a47; color: #fff; cursor: pointer;
+    }
+    button:hover, input[type="submit"]:hover { background: #123b66; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border-bottom: 1px solid #eee; text-align: left; padding: 10px; }
+    th { background: #f7f9fc; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">Biblioteca | Spina</span>
+    <nav>
+      <a href="{% url 'home' %}">Inicio</a>
+      <a href="{% url 'buscar_titulo' %}">Búsqueda de libro</a>
+      <a href="{% url 'crear_titulo' %}">Ingresar Título</a>
+      <a href="{% url 'crear_autor' %}">Ingresar Autor</a>
+      <a href="{% url 'crear_genero_idioma' %}">Ingresar Género/Idioma</a>
+      <a href="/admin/">Admin</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Mi web de Biblioteca — Proyecto Django</h1>
+  </section>
+
+  <div class="container">
+    {% block contenido %}{% endblock %}
+  </div>
+</body>
+</html>
+
